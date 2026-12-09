@@ -6,7 +6,7 @@ It runs for free on **Render** (web app) with the database on **Neon** (PostgreS
 **Live demo:** [https://bookstore-6u0v.onrender.com/](https://bookstore-6u0v.onrender.com/)
 (on the free plan the site sleeps when unused, so the first visit can take about a minute to load)
 
-This is version **v1.0.0**, a simple **view-only** version: visitors can browse the data, but nothing can be added, changed or deleted through the website.
+This is version **v1.0.1**, a simple **view-only** version: visitors can browse the data, but nothing can be added, changed or deleted through the website.
 
 ## Features
 
@@ -186,3 +186,4 @@ You should see the catalog with 90 books.
 | Version | Description |
 |---|---|
 | v1.0.0 | Simple view-only version: catalog, book details and reports |
+| v1.0.1 | Data fixes: current prices, wholesale price = price paid, Tiger's Mouth removed from the first delivery, most specific categories only; new UPDATE demos |
