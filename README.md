@@ -3,6 +3,9 @@
 A small read-only website for the bookstore PostgreSQL database, built with Flask and psycopg.
 It runs for free on **Render** (web app) with the database on **Neon** (PostgreSQL).
 
+**Live demo:** [https://bookstore-6u0v.onrender.com/](https://bookstore-6u0v.onrender.com/)
+(on the free plan the site sleeps when unused, so the first visit can take about a minute to load)
+
 This is version **v1.0.0**, a simple **view-only** version: visitors can browse the data, but nothing can be added, changed or deleted through the website.
 
 ## Features
