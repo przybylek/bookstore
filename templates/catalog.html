@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Catalog{% endblock %}
+{% block content %}
+<h1>Catalog</h1>
+
+<form class="filters" method="get" action="{{ url_for('catalog') }}">
+  <input type="search" name="q" value="{{ search }}" placeholder="Search by title or author" aria-label="Search by title or author">
+  <select name="category" aria-label="Category">
+    <option value="">All categories</option>
+    {% for c in categories %}
+      <option value="{{ c.category_id }}" {{ 'selected' if c.category_id == category }}>{{ ('&nbsp;&nbsp;&nbsp;&nbsp;' * c.depth)|safe }}{{ c.name }}</option>
+    {% endfor %}
+  </select>
+  <label class="check"><input type="checkbox" name="in_stock" value="1" {{ 'checked' if in_stock }}> In stock only</label>
+  <button type="submit">Search</button>
+  {% if search or category or in_stock %}<a class="reset" href="{{ url_for('catalog') }}">Clear</a>{% endif %}
+</form>
+
+<p class="count">{{ books|length }} book{{ '' if books|length == 1 else 's' }}</p>
+
+{% if books %}
+<table class="books">
+  <thead>
+    <tr><th>Title</th><th>Author</th><th>Format</th><th class="num">Price</th><th>Availability</th></tr>
+  </thead>
+  <tbody>
+  {% for b in books %}
+    <tr>
+      <td><a href="{{ url_for('book', book_id=b.book_id) }}">{{ b.title }}</a></td>
+      <td>{{ b.authors or '—' }}</td>
+      <td>{{ 'Paperback' if b.paperback else 'Hardcover' }}</td>
+      <td class="num">
+        {% if b.percentage and b.price is not none %}
+          <span class="old">{{ b.price|money }}</span> <strong>{{ b.discounted_price|money }}</strong>
+          <span class="badge">−{{ b.percentage }}%</span>
+        {% else %}
+          {{ b.price|money }}
+        {% endif %}
+      </td>
+      <td>
+        {% if b.coming_soon %}<span class="status soon">Coming {{ b.publication_date.strftime('%d %b %Y') }}</span>
+        {% elif b.copies > 0 %}<span class="status in">In stock ({{ b.copies }})</span>
+        {% else %}<span class="status out">Out of stock</span>{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No books match your search.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+<p class="lead">Answers to the inquiries in the database report, calculated as of {{ today.strftime('%d %b %Y') }}.</p>
+
+<div class="cards">
+  <section class="card">
+    <h2>1. Most copies sold in the last month</h2>
+    {% if top_copies %}
+    <table class="small"><thead><tr><th>Book</th><th class="num">Copies</th></tr></thead><tbody>
+      {% for r in top_copies %}<tr><td><a href="{{ url_for('book', book_id=r.book_id) }}">{{ r.title }}</a></td><td class="num">{{ r.copies }}</td></tr>{% endfor %}
+    </tbody></table>
+    {% else %}<p class="empty">No sales in the last month.</p>{% endif %}
+  </section>
+
+  <section class="card">
+    <h2>2. Most revenue in the last 3 months</h2>
+    {% if top_revenue %}
+    <table class="small"><thead><tr><th>Book</th><th class="num">Revenue</th></tr></thead><tbody>
+      {% for r in top_revenue %}<tr><td><a href="{{ url_for('book', book_id=r.book_id) }}">{{ r.title }}</a></td><td class="num">{{ r.revenue|money }}</td></tr>{% endfor %}
+    </tbody></table>
+    {% else %}<p class="empty">No sales in the last 3 months.</p>{% endif %}
+  </section>
+
+  <section class="card">
+    <h2>3. In stock, fewest copies sold in the last 3 months</h2>
+    {% if fewest_sold %}
+    <table class="small"><thead><tr><th>Book</th><th class="num">Sold</th><th class="num">In stock</th></tr></thead><tbody>
+      {% for r in fewest_sold %}<tr><td><a href="{{ url_for('book', book_id=r.book_id) }}">{{ r.title }}</a></td><td class="num">{{ r.copies_sold }}</td><td class="num">{{ r.in_stock }}</td></tr>{% endfor %}
+    </tbody></table>
+    {% else %}<p class="empty">No books in stock.</p>{% endif %}
+  </section>
+
+  <section class="card">
+    <h2>4. Fewer than 3 copies in stock</h2>
+    {% if low_stock %}
+    <table class="small"><thead><tr><th>Book</th><th class="num">In stock</th></tr></thead><tbody>
+      {% for r in low_stock %}<tr><td><a href="{{ url_for('book', book_id=r.book_id) }}">{{ r.title }}</a></td><td class="num">{{ r.copies }}</td></tr>{% endfor %}
+    </tbody></table>
+    {% else %}<p class="empty">Every published book has at least 3 copies in stock.</p>{% endif %}
+    <p class="note">Books that are not yet published are left out.</p>
+  </section>
+
+  <section class="card">
+    <h2>5. Books most often bought together</h2>
+    {% if pairs %}
+    <table class="small"><thead><tr><th>Pair of books</th><th class="num">Sales</th></tr></thead><tbody>
+      {% for r in pairs %}<tr><td><a href="{{ url_for('book', book_id=r.id1) }}">{{ r.title1 }}</a> + <a href="{{ url_for('book', book_id=r.id2) }}">{{ r.title2 }}</a></td><td class="num">{{ r.sales_together }}</td></tr>{% endfor %}
+    </tbody></table>
+    {% else %}<p class="empty">No sale contains two different books yet.</p>{% endif %}
+  </section>
+
+  <section class="card total">
+    <h2>6. Total revenue</h2>
+    <p class="big">{{ total.revenue|money }}</p>
+    <p class="note">From {{ total.sales }} sales and {{ total.copies }} copies sold.</p>
+  </section>
+</div>
+{% endblock %}

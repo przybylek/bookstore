@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<p class="back"><a href="{{ url_for('catalog') }}">← Back to catalog</a></p>
+<h1>{{ book.title }}</h1>
+<p class="byline">{{ book.authors or 'Unknown author' }}</p>
+
+<div class="detail">
+  <section class="price-box">
+    {% if book.retail_price_per_book is none %}
+      <p class="price">Price not announced yet</p>
+    {% elif book.percentage %}
+      <p class="price"><span class="old">{{ book.retail_price_per_book|money }}</span>
+        <strong>{{ book.discounted_price|money }}</strong> <span class="badge">−{{ book.percentage }}%</span></p>
+    {% else %}
+      <p class="price"><strong>{{ book.retail_price_per_book|money }}</strong></p>
+    {% endif %}
+    <p>
+      {% if book.coming_soon %}<span class="status soon">Coming {{ book.publication_date.strftime('%d %b %Y') }}</span>
+      {% elif book.copies > 0 %}<span class="status in">In stock ({{ book.copies }})</span>
+      {% else %}<span class="status out">Out of stock</span>{% endif %}
+    </p>
+  </section>
+
+  <dl class="facts">
+    <dt>ISBN</dt><dd>{{ book.isbn }}</dd>
+    <dt>Publisher</dt><dd>{{ book.publisher }}</dd>
+    <dt>Published</dt><dd>{{ book.publication_date.strftime('%d %b %Y') if book.publication_date else 'Unknown' }}</dd>
+    <dt>Format</dt><dd>{{ 'Paperback' if book.paperback else 'Hardcover' }}</dd>
+    <dt>Language</dt><dd>{{ book.language }}</dd>
+    <dt>Pages</dt><dd>{{ book.pages or 'Unknown' }}</dd>
+    <dt>Weight</dt><dd>{{ (book.weight ~ ' g') if book.weight else 'Unknown' }}</dd>
+    {% if book.series %}<dt>Series</dt><dd>{{ book.series }}{% if book.order_in_series %}, book {{ book.order_in_series }}{% endif %}</dd>{% endif %}
+    <dt>Categories</dt>
+    <dd>{% for c in categories %}<a href="{{ url_for('catalog', category=c.category_id) }}">{{ c.label }}</a>{{ '' if loop.last else ' · ' }}{% else %}—{% endfor %}</dd>
+  </dl>
+</div>
+
+{% if discounts %}
+<h2>Discounts</h2>
+<table class="small">
+  <thead><tr><th>Discount</th><th>From</th><th>To</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for d in discounts %}
+    <tr><td>{{ d.percentage }}%</td><td>{{ d.active_from.strftime('%d %b %Y') }}</td><td>{{ d.active_to.strftime('%d %b %Y') }}</td><td>{{ d.status }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if series_books|length > 1 %}
+<h2>Other books in this series</h2>
+<ol class="series">
+  {% for s in series_books %}
+    <li>{% if s.book_id == book.book_id %}<strong>{{ s.title }}</strong> (this book){% else %}<a href="{{ url_for('book', book_id=s.book_id) }}">{{ s.title }}</a>{% endif %}</li>
+  {% endfor %}
+</ol>
+{% endif %}
+{% endblock %}
