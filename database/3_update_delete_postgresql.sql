@@ -2,18 +2,22 @@
 -- 1. UPDATE DEMONSTRATIONS
 -- ============================================================================
 
--- 1A. Apply publishers price hikes (already UPDATED)
-UPDATE books
-SET retail_price_per_book = 50.00, wholesale_price_per_book = 32.00
-WHERE book_id = 8;  -- Project Hail Mary
+-- 1A. Pearson Education raises all its prices by 5% (from today)
+-- BEFORE:
+SELECT book_id, title, retail_price_per_book, wholesale_price_per_book
+FROM books
+WHERE publisher_id = 10;
 
+-- ACTION: the new price is calculated from the old one
 UPDATE books
-SET retail_price_per_book = 32.00, wholesale_price_per_book = 19.00
-WHERE book_id = 15; -- The Very Hungry Caterpillar
+SET retail_price_per_book = retail_price_per_book * 1.05,
+    wholesale_price_per_book = wholesale_price_per_book * 1.05
+WHERE publisher_id = 10; -- Pearson Education
 
-UPDATE books
-SET retail_price_per_book = 39.99, wholesale_price_per_book = 23.99
-WHERE book_id = 42; -- Harry Potter and the Philosopher's Stone
+-- AFTER: new prices; past sales and deliveries keep the prices recorded in books_sales and books_restocks
+SELECT book_id, title, retail_price_per_book, wholesale_price_per_book
+FROM books
+WHERE publisher_id = 10;
 
 
 -- 1B. Update missing (NULL) publisher contact details and announced book info
@@ -64,6 +68,15 @@ WHERE series_id = 4;
 -- AFTER: Series 4 is removed (0 rows), while Books 38 & 39 remain with series_id = NULL
 SELECT *
 FROM series;
+
+SELECT book_id, title, series_id, order_in_series
+FROM books
+WHERE book_id IN (38, 39);
+
+-- Cleanup: without a series, the position in the series means nothing
+UPDATE books
+SET order_in_series = NULL
+WHERE book_id IN (38, 39);
 
 SELECT book_id, title, series_id, order_in_series
 FROM books

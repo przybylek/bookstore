@@ -38,19 +38,19 @@ VALUES
     ('9780140455113', 'The Republic', '2007-05-31', TRUE, 'en', 480, 330, NULL, 85.00, 55.00, 1, NULL), -- 5
     ('9780241877425', 'Tiger''s Mouth', NULL, TRUE, 'en', 320, 289, NULL, 74.00, 58.00, 1, NULL), -- 6; Book with an unknown publication date
     ('9780141439518', 'Pride and Prejudice', '2003-01-30', TRUE, 'en', 480, 320, NULL, 32.00, 19.00, 1, NULL), -- 7
-    ('9780593135204', 'Project Hail Mary', '2021-05-04', TRUE, 'en', 496, 380, NULL, 45.00, 29.00, 1, NULL), -- 8
+    ('9780593135204', 'Project Hail Mary', '2021-05-04', TRUE, 'en', 496, 380, NULL, 50.00, 32.00, 1, NULL), -- 8
     ('9780141036144', '1984', '2008-07-03', TRUE, 'en', 336, 240, NULL, 34.00, 20.00, 1, NULL), -- 9
     ('9780441569595', 'Neuromancer', '2000-07-01', TRUE, 'en', 288, 225, NULL, 36.00, 22.00, 1, NULL), -- 10
     ('9780307744432', 'The Night Circus', '2012-09-18', TRUE, 'en', 528, 390, NULL, 40.00, 25.00, 1, NULL), -- 11
     ('9781984806734', 'Beach Read', '2020-05-19', TRUE, 'en', 384, 310, NULL, 38.00, 23.00, 1, NULL), -- 12
     ('9781101974520', 'Men Without Women', '2018-02-06', TRUE, 'en', 240, 210, NULL, 39.00, 24.00, 1, NULL), -- 13
     ('9780385737951', 'The Maze Runner', '2010-10-26', TRUE, 'en', 384, 315, NULL, 35.00, 21.00, 1, NULL), -- 14
-    ('9780399226908', 'The Very Hungry Caterpillar', '1994-03-23', FALSE, 'en', 26, 180, NULL, 29.00, 17.00, 1, NULL), -- 15
+    ('9780399226908', 'The Very Hungry Caterpillar', '1994-03-23', FALSE, 'en', 26, 180, NULL, 32.00, 19.00, 1, NULL), -- 15
     ('9781607749769', 'Women in Science: 50 Fearless Pioneers', '2016-07-26', FALSE, 'en', 128, 490, NULL, 54.00, 35.00, 1, NULL), -- 16
     ('9780553380163', 'A Brief History of Time', '1998-09-01', TRUE, 'en', 212, 230, NULL, 46.00, 30.00, 1, NULL), -- 17
     ('9780307887894', 'The Lean Startup', '2011-09-13', FALSE, 'en', 336, 540, NULL, 68.00, 45.00, 1, NULL), -- 18
     ('9780141991955', 'Braiding Sweetgrass', '2020-09-03', TRUE, 'en', 408, 340, NULL, 44.00, 27.00, 1, NULL), -- 19
-    ('9780140135152', 'Ways of Seeing', '2008-11-27', TRUE, 'en', 176, 205, NULL, 36.00, 22.00, 1, NULL), -- 20
+    ('9780140135152', 'Ways of Seeing', '2008-11-27', TRUE, 'en', 176, 205, NULL, 36.00, 24.00, 1, NULL), -- 20
 
     -- Publisher 2: HarperCollins (IDs 21–25)
     ('9781405271974', 'The Owl Who Was Afraid of the Dark', '2025-06-05', TRUE, 'en', 128, 250, NULL, 35.00, 25.00, 2, NULL), -- 21
@@ -68,12 +68,12 @@ VALUES
     ('9781501121470', 'Prisoners of Geography', '2016-10-11', TRUE, 'en', 320, 290, NULL, 42.00, 26.00, 3, NULL), -- 31
 
     -- Publisher 4: Hachette Book Group (IDs 32–33)
-    ('9781538701140', 'The Whole Truth', '2019-08-27', TRUE, 'en', 496, 543, 1, 40.00, 30.00, 4, 2), -- 32
-    ('9781538737811', 'Deliver Us from Evil', '2021-08-03', TRUE, 'en', 464, 500, 2, 42.00, 30.00, 4, 2), -- 33
+    ('9781538701140', 'The Whole Truth', '2019-08-27', TRUE, 'en', 496, 543, 1, 40.00, 25.00, 4, 2), -- 32
+    ('9781538737811', 'Deliver Us from Evil', '2021-08-03', TRUE, 'en', 464, 500, 2, 42.00, 26.00, 4, 2), -- 33
     
     -- Publisher 5: Macmillan Publishers (IDs 34–36)
     ('9781250301703', 'The Silent Patient', '2019-02-05', TRUE, 'en', 368, 432, NULL, 38.00, 20.00, 5, NULL), -- 34
-    ('9781250495976', 'The Nightingale', '2015-02-03', TRUE, 'en', NULL, NULL, NULL, 47.00, 27.50, 5, NULL), -- 35; No information on both pages and weight
+    ('9781250495976', 'The Nightingale', '2015-02-03', TRUE, 'en', NULL, NULL, NULL, 47.00, 30.00, 5, NULL), -- 35; No information on both pages and weight
     ('9780374533557', 'Thinking, Fast and Slow', '2013-04-02', TRUE, 'en', 512, 430, NULL, 49.00, 31.00, 5, NULL), -- 36
 
     -- Publisher 6: Sourcebooks (IDs 37–39)
@@ -82,14 +82,14 @@ VALUES
     ('9781728276229', 'If Only I Had Told Her', '2024-02-01', TRUE, 'en', 416, 461, 2, 52.99, 40.00, 6, 4), -- 39
 
     -- Publisher 7: Kensington Publishing (IDs 40–41)
-    ('9781496715869', 'The Orphan Collector', '2020-08-04', TRUE, 'en', 400, 489, NULL, 38.95, 20.50, 7, NULL), -- 40
+    ('9781496715869', 'The Orphan Collector', '2020-08-04', TRUE, 'en', 400, 489, NULL, 38.95, 23.50, 7, NULL), -- 40
     ('9781496715883', 'The Lost Girls of Willowbrook', '2022-08-30', TRUE, 'en', 384, 400, NULL, 36.95, 20.50, 7, NULL), -- 41
 
     -- Publisher 8: Bloomsbury Publishing (IDs 42–45)
-    ('9781408855652', 'Harry Potter and the Philosopher''s Stone', '2014-09-01', TRUE, 'en', 352, 434, 1, 34.99, 20.99, 8, 3), -- 42
+    ('9781408855652', 'Harry Potter and the Philosopher''s Stone', '2014-09-01', TRUE, 'en', 352, 434, 1, 39.99, 23.99, 8, 3), -- 42
     ('9781408855669', 'Harry Potter and the Chamber of Secrets', '2014-09-01', TRUE, 'en', 384, 453, 2, 34.99, 20.99, 8, 3), -- 43
     ('9781408855676', 'Harry Potter and the Prisoner of Azkaban', '2014-09-01', TRUE, 'en', 480, 512, 3, 36.00, 21.00, 8, 3), -- 44
-    ('9781408855683', 'Harry Potter and the Goblet of Fire', '2014-09-01', TRUE, 'en', 640, 709, 4, 40.00, 25.00, 8, 3), -- 45
+    ('9781408855683', 'Harry Potter and the Goblet of Fire', '2014-09-01', TRUE, 'en', 640, 709, 4, 40.00, 24.50, 8, 3), -- 45
 
     -- Publisher 9: Chronicle Books (IDs 46–47)
     ('9781452179612', 'The Worst-Case Scenario Survival Handbook', '2019-04-30', TRUE, 'en', 328, 456, NULL, 38.95, 21.50, 9, NULL), -- 46
@@ -166,7 +166,7 @@ VALUES
 
     -- Publisher 10: Pearson Education (IDs 85–87)
     ('9780132350884', 'Clean Code', '2008-08-01', TRUE, 'en', 464, 720, NULL, 112.00, 72.00, 10, NULL),               -- 85 (Robert C. Martin)
-    ('9780201633610', 'Design Patterns: Elements of Reusable Object-Oriented Software', '1994-10-31', FALSE, 'en', 416, 790, NULL, 125.00, 82.00, 10, NULL), -- 86 (Gamma, Helm, Johnson, Vlissides)
+    ('9780201633610', 'Design Patterns: Elements of Reusable Object-Oriented Software', '1994-10-31', FALSE, 'en', 416, 790, NULL, 125.00, 78.00, 10, NULL), -- 86 (Gamma, Helm, Johnson, Vlissides)
     ('9780135957059', 'The Pragmatic Programmer', '2019-09-13', FALSE, 'en', 352, 680, NULL, 118.00, 76.00, 10, NULL), -- 87 (Andrew Hunt & David Thomas)
 
     -- Publisher 11: Hardie Grant Books (IDs 88–90)
@@ -633,7 +633,7 @@ VALUES
     (65, 22),                   -- The Power of Geography -> Politics & Current Affairs
     (66, 24),                   -- Predictably Irrational -> Psychology
     (67, 59),                   -- The Guns of August -> Modern & World History
-    (68, 5), (68, 38),          -- The Guest List -> Crime & Thrillers, Psychological Thrillers
+    (68, 38),                   -- The Guest List -> Psychological Thrillers
 
     -- Publisher 5: Macmillan Publishers (Books 69–72)
     (69, 7),                    -- The Four Winds -> Historical Fiction
@@ -643,12 +643,12 @@ VALUES
 
     -- Publisher 6: Sourcebooks (Books 73–75)
     (73, 38),                   -- The Housemaid -> Psychological Thrillers
-    (74, 7), (74, 43),          -- The Diamond Eye -> Historical Fiction, World War I & II
+    (74, 43),                   -- The Diamond Eye -> World War I & II
     (75, 66), (75, 68),         -- A Deadly Education -> Fantasy & Magic, YA Fantasy
 
     -- Publisher 7: Kensington Publishing (Books 76–78)
     (76, 7),                    -- What She Left Behind -> Historical Fiction
-    (77, 7), (77, 43),          -- The Alice Network -> Historical Fiction, World War I & II
+    (77, 43),                   -- The Alice Network -> World War I & II
     (78, 8), (78, 7),           -- Mexican Gothic -> Horror, Historical Fiction
 
     -- Publisher 8: Bloomsbury Publishing (Books 79–81)
@@ -1407,7 +1407,7 @@ VALUES
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 INSERT INTO restocks (restock_date)
 VALUES
-    ('2026-09-30T09:00:00'), -- 1 (Wed - Pre-opening initial stock purchase for 86 released titles)
+    ('2026-09-30T09:00:00'), -- 1 (Wed - Pre-opening initial stock purchase for 85 released titles)
     ('2026-10-09T08:30:00'), -- 2 (Fri - Discount 1 mid-sale replenishment)
     ('2026-10-23T08:30:00'), -- 3 (Fri - Book 26 new release arrival + Discount 2 thriller/kids restock)
     ('2026-10-25T08:30:00'), -- 4 (Sun - Discount 2 weekend horror/fantasy replenishment)
@@ -1418,25 +1418,24 @@ VALUES
 INSERT INTO books_restocks (restock_id, book_id, quantity, price_paid_per_book)
 VALUES
     -- ================================================================================================
-    -- RESTOCK 1 (2026-09-30 Wed 09:00): Pre-Opening Initial Stock (86 released books; excludes 4, 26, 50, 51)
+    -- RESTOCK 1 (2026-09-30 Wed 09:00): Pre-Opening Initial Stock (85 released books; excludes 4, 6, 26, 50, 51)
     -- Comments show initial stock -> current copies left as of Nov 23, 2026
     -- ================================================================================================
     (1, 1, 10, 22.00),  -- Initial: 10 | Sold: 4 | Current left: 6
     (1, 2, 9, 30.00),   -- Initial: 9  | Sold: 3 | Current left: 6
     (1, 3, 9, 33.00),   -- Initial: 9  | Sold: 3 | Current left: 6
     (1, 5, 10, 55.00),  -- Initial: 10 | Sold: 6 | Current left: 4 (near <= 3 reorder line)
-    (1, 6, 8, 23.00),   -- Initial: 8  | Sold: 0 | Current left: 8
     (1, 7, 10, 19.00),  -- Initial: 10 | Hit 2 on Nov 10 -> restocked in R5 | Current left: 8
     (1, 8, 12, 28.00),  -- Initial: 12 (old wholesale $28.00) | Hit 2 on Nov 19 -> restocked in R6 | Current left: 11
     (1, 9, 14, 20.00),  -- Initial: 14 | Sold: 10 | Current left: 4 (near <= 3 reorder line)
     (1, 10, 8, 22.00),  -- Initial: 8  | Sold: 2 | Current left: 6
-    (1, 11, 10, 25.00), -- Initial: 10 | Hit 3 on Oct 24 -> restocked in R4 | Current left: 10
+    (1, 11, 10, 25.00), -- Initial: 10 | Hit 3 on Oct 24 -> restocked in R4 | Current left: 8
     (1, 12, 12, 23.00), -- Initial: 12 | Hit 2 on Nov 8 -> restocked in R5 | Current left: 7
     (1, 13, 8, 24.00),  -- Initial: 8  | Sold: 1 | Current left: 7
     (1, 14, 8, 21.00),  -- Initial: 8  | Sold: 1 | Current left: 7
-    (1, 15, 8, 17.00),  -- Initial: 8 (old wholesale $17.00) | Hit 3 on Oct 13 (R3) & 2 on Nov 20 (R6) | Current left: 11
+    (1, 15, 8, 17.00),  -- Initial: 8 (old wholesale $17.00) | Hit 5 on Oct 13 (R3) & 4 on Nov 20 (R6) | Current left: 13
     (1, 16, 12, 35.00), -- Initial: 12 | Sold: 8 | Current left: 4 (near <= 3 reorder line)
-    (1, 17, 11, 30.00), -- Initial: 11 | Hit 3 on Oct 11 -> restocked in R3 | Current left: 11
+    (1, 17, 11, 30.00), -- Initial: 11 | Hit 4 on Oct 11 -> restocked in R3 | Current left: 12
     (1, 18, 9, 45.00),  -- Initial: 9  | Sold: 3 | Current left: 6
     (1, 19, 14, 27.00), -- Initial: 14 | Sold: 10 | Current left: 4 (near <= 3 reorder line)
     (1, 20, 8, 24.00),  -- Initial: 8  | Sold: 0 | Current left: 8
@@ -1519,8 +1518,8 @@ VALUES
     -- ================================================================================================
     -- RESTOCK 3 (2026-10-23 Fri 08:30): Book 26 New Release + Replenishments (triggered at 0–3 left)
     -- ================================================================================================
-    (3, 15, 9, 17.00),  -- The Very Hungry Caterpillar (old wholesale $17.00): 3 left -> 12 | Current left: 11 (after R6)
-    (3, 17, 8, 30.00),  -- A Brief History of Time: 3 left (after Sale 32) -> 11 | Current left: 11
+    (3, 15, 9, 17.00),  -- The Very Hungry Caterpillar (old wholesale $17.00): 4 left -> 14 | Current left: 13 (after R6)
+    (3, 17, 8, 30.00),  -- A Brief History of Time: 4 left (after Sale 32) -> 12 | Current left: 12
     (3, 26, 10, 60.50), -- Bloodlines: A Memoir (released Oct 22; initial arrival): 0 -> 10 | Current left: 8
     (3, 34, 14, 20.00), -- The Silent Patient: 0 left (after Sale 57) -> 14 | Current left: 11 (after R5)
     (3, 49, 8, 68.00),  -- Effective Java: 2 left (after Sale 31) -> 10 | Current left: 9
@@ -1530,7 +1529,7 @@ VALUES
     -- ================================================================================================
     -- RESTOCK 4 (2026-10-25 Sun 08:30): Discount 2 Weekend Replenishment (triggered at 2–3 left)
     -- ================================================================================================
-    (4, 11, 10, 25.00), -- The Night Circus: 3 left (after Sale 63) -> 13 | Current left: 10
+    (4, 11, 10, 25.00), -- The Night Circus: 3 left (after Sale 63) -> 13 | Current left: 8
     (4, 29, 10, 28.00), -- Pet Sematary: 3 left (after Sale 64) -> 13 | Current left: 8
     (4, 37, 10, 20.00), -- Never Lie: 2 left (after Sale 62) -> 12 | Current left: 6
     (4, 44, 10, 21.00), -- Harry Potter and the Prisoner of Azkaban: 2 left (after Sale 65) -> 12 | Current left: 6
@@ -1557,7 +1556,7 @@ VALUES
     -- RESTOCK 6 (2026-11-22 Sun 08:30): Supplier Wholesale Price Hike Replenishment (all at 2 left)
     -- ================================================================================================
     (6, 8, 12, 32.00),  -- Project Hail Mary: 2 left -> 14 (NEW wholesale $32.00) | Current left: 11
-    (6, 15, 12, 19.00), -- The Very Hungry Caterpillar: 2 left -> 14 (NEW wholesale $19.00) | Current left: 11
+    (6, 15, 12, 19.00), -- The Very Hungry Caterpillar: 4 left -> 16 (NEW wholesale $19.00) | Current left: 13
     (6, 42, 12, 23.99); -- Harry Potter 1: 2 left -> 14 (NEW wholesale $23.99) | Current left: 11
 
 
